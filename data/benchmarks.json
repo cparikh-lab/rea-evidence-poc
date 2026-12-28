@@ -1,0 +1,734 @@
+{
+  "lab": "LAB-02",
+  "title": "REA Evidence Contract POC",
+  "apps": [
+    {
+      "id": "telegram",
+      "name": "Telegram Android",
+      "shortName": "Telegram",
+      "packageName": "org.telegram.messenger.web",
+      "versionName": "13.4.6",
+      "versionCode": 74219,
+      "compileSdk": 36,
+      "license": "GPLv2+",
+      "apk": {
+        "bytes": 98112194,
+        "megabytes": 98.11,
+        "sha256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520",
+        "abi": "4-ABI universal",
+        "nativeLibs": 16,
+        "nativeCompression": "deflated",
+        "allAbiNativeBytes": 155058464,
+        "arm64NativeBytes": 36615168,
+        "universalOvercount": 4.23,
+        "uncompressedNativePercent": 71.41
+      },
+      "dex": {
+        "files": 4,
+        "version": "035",
+        "compression": "deflated",
+        "bytes": 27098028,
+        "classes": 22385,
+        "methodRefs": 148180,
+        "fieldRefs": 126275,
+        "ceiling": {
+          "file": "classes2.dex",
+          "table": "field_ids",
+          "size": 65535
+        }
+      },
+      "flagship": {
+        "name": "libtmessages.49.so",
+        "bytes": 24124632,
+        "text": 17101396,
+        "rodata": 2040563,
+        "stripped": true,
+        "dtNeeded": 10,
+        "jniOnLoad": "0x15d79c8",
+        "javaExports": 435,
+        "javaClasses": [
+          { "prefix": "Java_org_telegram_*", "count": 239 },
+          { "prefix": "Java_org_jni_1zero_GEN_1JNI_*", "count": 190 },
+          { "prefix": "Java_androidx_media3_*", "count": 6 }
+        ]
+      },
+      "evidenceSample": {
+        "id": "tg-ev-003",
+        "bytes": 2210,
+        "readelfBytes": 89406,
+        "readelfRatio": 40.5,
+        "stringsBytes": 1160137,
+        "stringsRatio": 524.9
+      },
+      "fullApp": {
+        "rawCliBytes": 1556084,
+        "rawCliTokens": 389021,
+        "evidenceBytes": 5182,
+        "evidenceTokens": 1296,
+        "ratio": 300.3
+      },
+      "layers": {
+        "packaging": "4-ABI universal ZIP, 16 deflated .so files, 71.41% uncompressed native share",
+        "dex": "4 DEX 035 files, classes2.dex hits the 65,535 field_ids ceiling",
+        "jni": "libtmessages.49.so exports 435 Java_* symbols and JNI_OnLoad at 0x15d79c8",
+        "native": "arm64-v8a slice is 36,615,168 B versus 155,058,464 B across all ABIs"
+      }
+    },
+    {
+      "id": "brave",
+      "name": "Brave Browser Android",
+      "shortName": "Brave",
+      "packageName": "com.brave.browser",
+      "versionName": "1.101.68",
+      "chromium": "159.0.8154.113",
+      "versionCode": 430106804,
+      "compileSdk": 37,
+      "license": "MPL-2.0",
+      "apk": {
+        "bytes": 368929112,
+        "megabytes": 368.93,
+        "sha256": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143",
+        "abi": "arm64-v8a split",
+        "nativeLibs": 9,
+        "nativeStored": 9,
+        "nativeCompression": "stored uncompressed + 16 KB ZIP-aligned",
+        "arm64NativeBytes": 250800464,
+        "uncompressedNativePercent": 66.72
+      },
+      "dex": {
+        "files": 2,
+        "version": "039",
+        "compression": "stored uncompressed",
+        "bytes": 15704840,
+        "classes": 27707,
+        "methodRefs": 102866,
+        "extra": "assets/webapk8.dex"
+      },
+      "flagship": {
+        "name": "libchrome.so",
+        "bytes": 227347016,
+        "apkPercent": 61.62,
+        "text": 179798192,
+        "rodata": 18367185,
+        "stripped": true,
+        "dtNeeded": 10,
+        "jniOnLoad": "0x8558594",
+        "javaExports": 356,
+        "chromiumStubs": 355,
+        "javaClasses": [
+          { "prefix": "Java_J_N_*", "count": 355 }
+        ]
+      },
+      "hygieneLeak": {
+        "name": "libimpress_api_jni.so",
+        "bytes": 18641032,
+        "symtabEntries": 95027,
+        "readelfSymtabBytes": 11705597,
+        "readelfSymtabLines": 95615,
+        "dynsymBytes": 58739,
+        "symtabVsDynsym": 200
+      },
+      "evidenceSample": {
+        "id": "br-ev-002",
+        "bytes": 1925,
+        "readelfBytes": 91168,
+        "readelfRatio": 47.4,
+        "stringsBytes": 9200540,
+        "stringsRatio": 4779.5
+      },
+      "fullApp": {
+        "rawCliBytes": 21241354,
+        "rawCliTokens": 5310338,
+        "evidenceBytes": 5393,
+        "evidenceTokens": 1348,
+        "ratio": 3938.7
+      },
+      "layers": {
+        "packaging": "arm64-v8a split, 9/9 .so stored uncompressed and 16 KB ZIP-aligned",
+        "dex": "2 DEX 039 files plus assets/webapk8.dex",
+        "jni": "libchrome.so is 61.62% of the APK; 355 of 356 Java_* exports are Chromium Java_J_N_* stubs",
+        "native": "libimpress_api_jni.so retains .symtab with 95,027 entries"
+      }
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp Android",
+      "shortName": "WhatsApp",
+      "packageName": "com.whatsapp",
+      "versionName": "2.27.1.71",
+      "versionCode": 270107149,
+      "minSdk": 23,
+      "targetSdk": 37,
+      "compileSdk": 37,
+      "extractNativeLibs": false,
+      "apk": {
+        "bytes": 176820766,
+        "megabytes": 176.82,
+        "sha256": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892",
+        "abi": "4-ABI universal",
+        "nativeLibs": 16,
+        "nativeStored": 16,
+        "nativeCompression": "stored uncompressed + 16 KB ZIP-aligned",
+        "allAbiNativeBytes": 69299252,
+        "arm64NativeBytes": 16698848,
+        "uncompressedNativePercent": 26.15
+      },
+      "dex": {
+        "files": 16,
+        "version": "035",
+        "compression": "deflated",
+        "bytes": 122815436,
+        "uncompressedApkPercent": 46.34,
+        "classes": 136642,
+        "methodRefs": 706303,
+        "fieldRefs": 617325
+      },
+      "flagship": {
+        "name": "libs.so",
+        "container": "libsuperpack.so + libs.so",
+        "bytes": 15338408,
+        "text": null,
+        "dtNeeded": 0,
+        "dynsymLines": 7,
+        "dynsymPrefix": "_superpack_archive_*",
+        "symtabEntries": 5,
+        "fileLabel": "not stripped"
+      },
+      "fullApp": {
+        "rawCliBytes": 954399,
+        "rawCliTokens": 238600,
+        "unzipLines": 17453,
+        "unzipBytes": 746586,
+        "evidenceBytes": 9691,
+        "evidenceTokens": 2423,
+        "ratio": 98.5
+      },
+      "layers": {
+        "packaging": "extractNativeLibs=false, 16/16 .so stored uncompressed and 16 KB ZIP-aligned",
+        "dex": "16 DEX 035 files, 122,815,436 B, 46.34% of uncompressed APK",
+        "jni": "Meta Superpack container: libs.so has no .text, no DT_NEEDED, 7 .dynsym lines",
+        "native": "file reports libs.so as not stripped because 5 .symtab entries remain"
+      }
+    },
+    {
+      "id": "signal",
+      "name": "Signal Android",
+      "shortName": "Signal",
+      "packageName": "org.thoughtcrime.securesms",
+      "versionName": "8.39.5",
+      "versionCode": 179701,
+      "minSdk": 23,
+      "targetSdk": 36,
+      "compileSdk": 37,
+      "extractNativeLibs": true,
+      "apk": {
+        "bytes": 118624991,
+        "megabytes": 118.62,
+        "sha256": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b",
+        "abi": "4-ABI universal",
+        "nativeLibs": 48,
+        "nativeCompression": "deflated",
+        "allAbiNativeBytes": 121465332,
+        "arm64NativeBytes": 30910328,
+        "universalOvercount": 3.93,
+        "uncompressedNativePercent": 55.82,
+        "arm64PtLoad16k": 12
+      },
+      "dex": {
+        "files": 6,
+        "version": "035",
+        "compression": "deflated",
+        "bytes": 50096492,
+        "classes": 43896,
+        "methodRefs": 311093,
+        "ceiling": {
+          "file": "classes3.dex",
+          "table": "method_ids",
+          "size": 65532,
+          "remaining": 3
+        }
+      },
+      "flagship": {
+        "name": "libsignal_jni.so",
+        "bytes": 10130600,
+        "text": 7585304,
+        "rodata": 583254,
+        "stripped": true,
+        "dtNeeded": ["libz.so", "libdl.so", "libm.so", "libc.so"],
+        "jniOnLoad": null,
+        "javaExports": 690,
+        "javaClasses": [
+          { "prefix": "Java_org_signal_*", "count": 690 }
+        ]
+      },
+      "secondaryNative": {
+        "name": "libringrtc_rffi.so",
+        "bytes": 9336016,
+        "exports": 190
+      },
+      "evidenceSample": {
+        "id": "sg-ev-003",
+        "bytes": 1317,
+        "readelfBytes": 110697,
+        "readelfRatio": 84.1,
+        "stringsBytes": 438610,
+        "stringsRatio": 333.0
+      },
+      "fullApp": {
+        "rawCliBytes": 719278,
+        "rawCliTokens": 179820,
+        "evidenceBytes": 8010,
+        "evidenceTokens": 2002,
+        "ratio": 89.8
+      },
+      "layers": {
+        "packaging": "4-ABI universal, 48/48 .so deflated; all 12 arm64-v8a ELF PT_LOAD segments are 16 KB compatible",
+        "dex": "6 DEX 035 files; classes3.dex sits at 65,532 method_ids, 3 below 0xFFFF",
+        "jni": "Rust libsignal_jni.so has 690 static Java_org_signal_* exports and no JNI_OnLoad",
+        "native": "libringrtc_rffi.so is 9,336,016 B with 190 exports"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "schema": "rea.evidence.v2",
+      "id": "tg-ev-001",
+      "target": {
+        "kind": "apk",
+        "name": "Telegram Android 13.4.6",
+        "packageName": "org.telegram.messenger.web",
+        "versionName": "13.4.6",
+        "versionCode": 74219,
+        "bytes": 98112194,
+        "sha256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "apk-bytes", "layer": "packaging", "claim": "APK size", "value": 98112194, "unit": "bytes" },
+        { "id": "abi-layout", "layer": "packaging", "claim": "4-ABI universal APK with 16 deflated .so files", "value": { "allAbiNativeBytes": 155058464, "arm64NativeBytes": 36615168, "overcount": 4.23 } },
+        { "id": "native-share", "layer": "packaging", "claim": "Uncompressed native share of the APK payload", "value": 71.41, "unit": "percent" }
+      ],
+      "limitations": [
+        "unzip -l lists every ABI. Device native footprint is the arm64-v8a slice.",
+        "Telegram native libraries are deflated, so ZIP 16 KB alignment is a separate check from ELF PT_LOAD alignment."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "tg-ev-002",
+      "target": {
+        "kind": "apk",
+        "name": "Telegram Android 13.4.6 DEX",
+        "packageName": "org.telegram.messenger.web",
+        "versionName": "13.4.6",
+        "bytes": 98112194,
+        "sha256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "dex-files", "layer": "dex", "claim": "DEX 035 files, deflated", "value": 4 },
+        { "id": "dex-bytes", "layer": "dex", "claim": "Total DEX bytes", "value": 27098028, "unit": "bytes" },
+        { "id": "dex-counts", "layer": "dex", "claim": "Header table totals", "value": { "classes": 22385, "methodRefs": 148180, "fieldRefs": 126275 } },
+        { "id": "dex-ceiling", "layer": "dex", "claim": "classes2.dex hits the 16-bit field_ids ceiling", "value": { "file": "classes2.dex", "table": "field_ids", "size": 65535 } }
+      ],
+      "limitations": [
+        "Header counts are table sizes, not unique method or field definitions.",
+        "A 65,535 field_ids hit means the next field reference requires another DEX file."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "tg-ev-003",
+      "target": {
+        "kind": "elf",
+        "name": "libtmessages.49.so",
+        "packageName": "org.telegram.messenger.web",
+        "versionName": "13.4.6",
+        "bytes": 24124632,
+        "sha256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "so-bytes", "layer": "jni", "claim": "Flagship arm64 library size", "value": 24124632, "unit": "bytes" },
+        { "id": "sections", "layer": "jni", "claim": ".text and .rodata sizes", "value": { "text": 17101396, "rodata": 2040563 } },
+        { "id": "stripped", "layer": "hygiene", "claim": "Library is stripped", "value": true },
+        { "id": "dt-needed", "layer": "jni", "claim": "DT_NEEDED count", "value": 10 },
+        { "id": "jni-onload", "layer": "jni", "claim": "JNI_OnLoad address", "value": "0x15d79c8" },
+        { "id": "java-exports", "layer": "jni", "claim": "Java_* export classification", "value": { "total": 435, "telegram": 239, "jniZero": 190, "media3": 6 } }
+      ],
+      "limitations": [
+        "Digest is the parent APK SHA-256. This record does not publish a separate .so hash.",
+        "Java_* names come from .dynsym. RegisterNatives bindings are outside this static view.",
+        "Verified sample size for this record is 2,210 B versus 89,406 B raw readelf."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "tg-ev-004",
+      "target": {
+        "kind": "report",
+        "name": "Telegram full-app CLI versus Evidence v2",
+        "packageName": "org.telegram.messenger.web",
+        "sha256": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "raw-cli", "layer": "cli", "claim": "Unfiltered raw CLI dump", "value": { "bytes": 1556084, "tokens": 389021 } },
+        { "id": "evidence-full", "layer": "cli", "claim": "Full Evidence v2 for the app", "value": { "bytes": 5182, "tokens": 1296 } },
+        { "id": "ratio", "layer": "cli", "claim": "Compression versus unfiltered CLI", "value": 300.3, "unit": "ratio" }
+      ],
+      "limitations": [
+        "Token counts are the verified estimates from the measurement pass, about 4 bytes per token.",
+        "Expert-filtered CLI can be smaller than Evidence v2 for a single known question."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "br-ev-001",
+      "target": {
+        "kind": "apk",
+        "name": "Brave Browser Android 1.101.68",
+        "packageName": "com.brave.browser",
+        "versionName": "1.101.68",
+        "versionCode": 430106804,
+        "bytes": 368929112,
+        "sha256": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "apk-bytes", "layer": "packaging", "claim": "APK size", "value": 368929112, "unit": "bytes" },
+        { "id": "abi-split", "layer": "packaging", "claim": "arm64-v8a split with 9/9 stored and 16 KB ZIP-aligned libraries", "value": { "nativeLibs": 9, "arm64NativeBytes": 250800464, "uncompressedNativePercent": 66.72 } },
+        { "id": "chromium", "layer": "packaging", "claim": "Chromium version", "value": "159.0.8154.113" }
+      ],
+      "limitations": [
+        "This split APK already isolates arm64-v8a. Universal overcount does not apply.",
+        "ZIP 16 KB alignment and ELF PT_LOAD 16 KB alignment remain independent checks."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "br-ev-002",
+      "target": {
+        "kind": "elf",
+        "name": "libchrome.so",
+        "packageName": "com.brave.browser",
+        "versionName": "1.101.68",
+        "bytes": 227347016,
+        "sha256": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "so-bytes", "layer": "jni", "claim": "libchrome.so size and APK share", "value": { "bytes": 227347016, "apkPercent": 61.62 } },
+        { "id": "sections", "layer": "jni", "claim": ".text and .rodata sizes", "value": { "text": 179798192, "rodata": 18367185 } },
+        { "id": "stripped", "layer": "hygiene", "claim": "Library is stripped", "value": true },
+        { "id": "dt-needed", "layer": "jni", "claim": "DT_NEEDED count", "value": 10 },
+        { "id": "jni-onload", "layer": "jni", "claim": "JNI_OnLoad address", "value": "0x8558594" },
+        { "id": "java-exports", "layer": "jni", "claim": "Java_* exports, almost all Chromium stubs", "value": { "total": 356, "chromiumStubs": 355 } }
+      ],
+      "limitations": [
+        "Digest is the parent APK SHA-256.",
+        "Chromium Java_J_N_* stubs are the registered native boundary. The 356 count is not a map of Java methods.",
+        "Verified sample size for this record is 1,925 B versus 91,168 B raw readelf."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "br-ev-003",
+      "target": {
+        "kind": "apk",
+        "name": "Brave Browser Android 1.101.68 DEX",
+        "packageName": "com.brave.browser",
+        "sha256": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "dex-files", "layer": "dex", "claim": "DEX 039 files, stored uncompressed", "value": 2 },
+        { "id": "dex-bytes", "layer": "dex", "claim": "Total DEX bytes", "value": 15704840, "unit": "bytes" },
+        { "id": "dex-counts", "layer": "dex", "claim": "Header table totals", "value": { "classes": 27707, "methodRefs": 102866 } },
+        { "id": "webapk-dex", "layer": "dex", "claim": "Additional DEX payload", "value": "assets/webapk8.dex" }
+      ],
+      "limitations": [
+        "assets/webapk8.dex is outside the classes*.dex multidex set and must be counted separately."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "br-ev-004",
+      "target": {
+        "kind": "elf",
+        "name": "libimpress_api_jni.so",
+        "packageName": "com.brave.browser",
+        "bytes": 18641032,
+        "sha256": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2fb9ecfc5d74da03ca4cb0e6ef63541eed9e192c2babc43e144a5027de095143" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "unstripped", "layer": "hygiene", "claim": "Library retains .symtab", "value": { "entries": 95027, "bytes": 18641032 } },
+        { "id": "readelf-s", "layer": "cli", "claim": "readelf -sW dump of .symtab", "value": { "bytes": 11705597, "lines": 95615 } },
+        { "id": "dynsym-size", "layer": "hygiene", "claim": ".dynsym dump size", "value": 58739, "unit": "bytes" },
+        { "id": "symtab-ratio", "layer": "hygiene", "claim": ".symtab dump versus .dynsym dump", "value": 200, "unit": "ratio" }
+      ],
+      "limitations": [
+        "An unstripped .symtab is a release hygiene leak and a CLI token bomb. It is not required to map the JNI boundary.",
+        "Full-app raw CLI for Brave is 21,241,354 B, dominated by strings and this symbol table."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "wa-ev-001",
+      "target": {
+        "kind": "apk",
+        "name": "WhatsApp Android 2.27.1.71",
+        "packageName": "com.whatsapp",
+        "versionName": "2.27.1.71",
+        "versionCode": 270107149,
+        "bytes": 176820766,
+        "sha256": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "apk-bytes", "layer": "packaging", "claim": "APK size", "value": 176820766, "unit": "bytes" },
+        { "id": "extract-native", "layer": "packaging", "claim": "extractNativeLibs=false with 16/16 stored and 16 KB ZIP-aligned libraries", "value": { "nativeLibs": 16, "allAbiNativeBytes": 69299252, "arm64NativeBytes": 16698848, "uncompressedNativePercent": 26.15 } },
+        { "id": "sdk", "layer": "packaging", "claim": "SDK levels", "value": { "minSdk": 23, "targetSdk": 37, "compileSdk": 37 } }
+      ],
+      "limitations": [
+        "Stored uncompressed libraries make ZIP alignment load-bearing. ELF PT_LOAD alignment is still a second check."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "wa-ev-002",
+      "target": {
+        "kind": "apk",
+        "name": "WhatsApp Android 2.27.1.71 DEX",
+        "packageName": "com.whatsapp",
+        "sha256": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "dex-files", "layer": "dex", "claim": "DEX 035 files, deflated", "value": 16 },
+        { "id": "dex-bytes", "layer": "dex", "claim": "Total DEX bytes and uncompressed APK share", "value": { "bytes": 122815436, "uncompressedApkPercent": 46.34 } },
+        { "id": "dex-counts", "layer": "dex", "claim": "Header table totals", "value": { "classes": 136642, "methodRefs": 706303, "fieldRefs": 617325 } }
+      ],
+      "limitations": [
+        "WhatsApp is DEX-heavy. Native inspection alone misses most of the uncompressed payload."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "wa-ev-003",
+      "target": {
+        "kind": "elf",
+        "name": "libs.so",
+        "packageName": "com.whatsapp",
+        "bytes": 15338408,
+        "sha256": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892" },
+      "confidence": 0.9,
+      "observations": [
+        { "id": "superpack", "layer": "jni", "claim": "Meta Superpack container pair", "value": "libsuperpack.so + libs.so" },
+        { "id": "container-shape", "layer": "jni", "claim": "libs.so has no .text and no DT_NEEDED", "value": { "bytes": 15338408, "text": null, "dtNeeded": 0 } },
+        { "id": "dynsym", "layer": "jni", "claim": ".dynsym exposes only Superpack archive symbols", "value": { "lines": 7, "prefix": "_superpack_archive_*" } },
+        { "id": "file-label", "layer": "hygiene", "claim": "file reports not stripped because .symtab remains", "value": { "symtabEntries": 5, "fileLabel": "not stripped" } }
+      ],
+      "limitations": [
+        "A Superpack container is not a conventional JNI .so. Java_* export counts on libs.so do not describe the packed native payload.",
+        "file uses .symtab presence as the stripped test. Five leftover entries flip the label without restoring a usable debug table."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "wa-ev-004",
+      "target": {
+        "kind": "report",
+        "name": "WhatsApp full-app CLI versus Evidence v2",
+        "packageName": "com.whatsapp",
+        "sha256": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "66967b0d9bf6a065c1f095d29fac5da1010feda81740db9578f0ea7e3c260892" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "raw-cli", "layer": "cli", "claim": "Unfiltered raw CLI dump", "value": { "bytes": 954399, "tokens": 238600 } },
+        { "id": "unzip-l", "layer": "cli", "claim": "unzip -l alone", "value": { "lines": 17453, "bytes": 746586 } },
+        { "id": "evidence-full", "layer": "cli", "claim": "Full Evidence v2 for the app", "value": { "bytes": 9691, "tokens": 2423 } },
+        { "id": "ratio", "layer": "cli", "claim": "Compression versus unfiltered CLI", "value": 98.5, "unit": "ratio" }
+      ],
+      "limitations": [
+        "unzip -l is a packaging inventory, not a native footprint. Filter by ABI before quoting size."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "sg-ev-001",
+      "target": {
+        "kind": "apk",
+        "name": "Signal Android 8.39.5",
+        "packageName": "org.thoughtcrime.securesms",
+        "versionName": "8.39.5",
+        "versionCode": 179701,
+        "bytes": 118624991,
+        "sha256": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "apk-bytes", "layer": "packaging", "claim": "APK size", "value": 118624991, "unit": "bytes" },
+        { "id": "abi-layout", "layer": "packaging", "claim": "4-ABI universal APK with 48 deflated .so files", "value": { "allAbiNativeBytes": 121465332, "arm64NativeBytes": 30910328, "overcount": 3.93, "uncompressedNativePercent": 55.82 } },
+        { "id": "pt-load-16k", "layer": "packaging", "claim": "All 12 arm64-v8a ELF PT_LOAD segments are 16 KB compatible", "value": 12 },
+        { "id": "extract-native", "layer": "packaging", "claim": "extractNativeLibs=true", "value": true }
+      ],
+      "limitations": [
+        "Deflated libraries are extracted at install time, so ZIP alignment is less load-bearing than ELF PT_LOAD alignment.",
+        "unzip -l overcounts Signal native footprint by 3.93x if every ABI is summed."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "sg-ev-002",
+      "target": {
+        "kind": "apk",
+        "name": "Signal Android 8.39.5 DEX",
+        "packageName": "org.thoughtcrime.securesms",
+        "sha256": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "dex-files", "layer": "dex", "claim": "DEX 035 files, deflated", "value": 6 },
+        { "id": "dex-bytes", "layer": "dex", "claim": "Total DEX bytes", "value": 50096492, "unit": "bytes" },
+        { "id": "dex-counts", "layer": "dex", "claim": "Header table totals", "value": { "classes": 43896, "methodRefs": 311093 } },
+        { "id": "dex-ceiling", "layer": "dex", "claim": "classes3.dex sits 3 below the 16-bit method_ids ceiling", "value": { "file": "classes3.dex", "table": "method_ids", "size": 65532, "remaining": 3 } }
+      ],
+      "limitations": [
+        "65,532 method_ids is a near-ceiling warning. Three more method references would exhaust the 16-bit index."
+      ]
+    },
+    {
+      "schema": "rea.evidence.v2",
+      "id": "sg-ev-003",
+      "target": {
+        "kind": "elf",
+        "name": "libsignal_jni.so",
+        "packageName": "org.thoughtcrime.securesms",
+        "versionName": "8.39.5",
+        "bytes": 10130600,
+        "sha256": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b"
+      },
+      "provider": { "name": "rea-evidence-poc", "version": "0.1.0", "method": "static-structural" },
+      "digest": { "algorithm": "sha256", "value": "2a5d2bc8941fbb55cdaad9b38bb84fd6c6c86de1941c1ebf0f0ad6769d67117b" },
+      "confidence": 0.99,
+      "observations": [
+        { "id": "so-bytes", "layer": "jni", "claim": "Rust flagship library size", "value": 10130600, "unit": "bytes" },
+        { "id": "sections", "layer": "jni", "claim": ".text and .rodata sizes", "value": { "text": 7585304, "rodata": 583254 } },
+        { "id": "stripped", "layer": "hygiene", "claim": "Library is stripped", "value": true },
+        { "id": "dt-needed", "layer": "jni", "claim": "DT_NEEDED libraries", "value": ["libz.so", "libdl.so", "libm.so", "libc.so"] },
+        { "id": "jni-onload", "layer": "jni", "claim": "JNI_OnLoad is absent; exports are static Java_org_signal_* names", "value": { "jniOnLoad": null, "javaExports": 690 } },
+        { "id": "ringrtc", "layer": "jni", "claim": "Secondary native module", "value": { "name": "libringrtc_rffi.so", "bytes": 9336016, "exports": 190 } }
+      ],
+      "limitations": [
+        "Digest is the parent APK SHA-256.",
+        "Default readelf without -W truncates 720 Signal Rust JNI symbols with [...]. Always pass -W before counting exports.",
+        "Verified sample size for this record is 1,317 B versus 110,697 B raw readelf."
+      ]
+    }
+  ],
+  "ablation": {
+    "rawCliBytes": 24471115,
+    "rawCliLines": 538617,
+    "rawCliTokens": 6117779,
+    "rawCliSeconds": 2.03,
+    "evidenceV2Records": 15,
+    "evidenceV2Bytes": 28276,
+    "evidenceV2Tokens": 7069,
+    "evidenceVsRawRatio": 865.4,
+    "evidenceVsRawExcludingStringsAndSymtab": 62.3,
+    "evidencePlusSkillBytesApprox": 34276,
+    "evidencePlusSkillRatio": 713.9,
+    "skillMdBytesApprox": 6000,
+    "expertCliBytes": 12834,
+    "expertCliTokens": 3208,
+    "singleQuery": {
+      "command": "readelf -d libsignal_jni.so | grep NEEDED",
+      "bytes": 269,
+      "tokens": 67,
+      "milliseconds": 2.2,
+      "vsSkillRatio": 22.3
+    },
+    "perAppRawCliBytes": {
+      "telegram": 1556084,
+      "brave": 21241354,
+      "whatsapp": 954399,
+      "signal": 719278
+    },
+    "perAppEvidenceBytes": {
+      "telegram": 5182,
+      "brave": 5393,
+      "whatsapp": 9691,
+      "signal": 8010
+    },
+    "traps": [
+      {
+        "id": "readelf-w",
+        "title": "readelf without -W",
+        "detail": "Default readelf truncates 720 Signal Rust JNI symbols with [...]. Counts taken from the truncated dump are wrong."
+      },
+      {
+        "id": "file-stripped",
+        "title": "file on WhatsApp libs.so",
+        "detail": "file reports libs.so as not stripped because 5 .symtab entries remain. The library is a Superpack container with 7 .dynsym lines."
+      },
+      {
+        "id": "unzip-abi",
+        "title": "unzip -l universal overcount",
+        "detail": "Summing every ABI overcounts Telegram native footprint by 4.23x and Signal by 3.93x."
+      },
+      {
+        "id": "two-layer-16k",
+        "title": "Two-layer 16 KB alignment",
+        "detail": "ZIP data-offset alignment and ELF PT_LOAD p_align are independent. Superpack containers also hide the real .so layout behind libs.so."
+      }
+    ],
+    "cliWins": [
+      {
+        "id": "expert-cli",
+        "title": "Expert-filtered CLI bundle",
+        "detail": "A filtered CLI bundle is 12,834 B, less than half of the 28,276 B full Evidence v2 set."
+      },
+      {
+        "id": "single-query",
+        "title": "Single targeted query",
+        "detail": "readelf -d libsignal_jni.so | grep NEEDED is 269 B and 2.2 ms, 22.3x smaller than loading a 6 KB SKILL.md."
+      },
+      {
+        "id": "ground-truth",
+        "title": "Raw CLI as measurement source",
+        "detail": "Evidence v2 is a compression of CLI measurements. A disputed claim is settled by re-running the original command."
+      }
+    ]
+  }
+}
