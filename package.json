@@ -1,0 +1,26 @@
+{
+  "name": "rea-evidence-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LAB-02 clean-room REA Evidence v2 contract POC and interactive 4-APK architecture visualizer.",
+  "type": "module",
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "build": "tsc --noEmit -p tsconfig.json && npm run build -w web",
+    "dev": "npm run dev -w web",
+    "preview": "npm run preview -w web",
+    "inspect": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
