@@ -1,5 +1,14 @@
 import dataset from "../../data/benchmarks.json";
 
+export {
+  formatByteFields,
+  formatBytes,
+  formatCount,
+  formatExactBytes,
+  formatObservationValue,
+  humanizeByteCopy,
+} from "./formatBytes";
+
 export type AppId = "telegram" | "brave" | "whatsapp" | "signal";
 export type LayerId = "packaging" | "dex" | "jni" | "native";
 
@@ -139,10 +148,6 @@ export function appById(id: AppId): AppBench {
 export function evidenceForApp(id: AppId): EvidenceRecord[] {
   const prefix = { telegram: "tg-", brave: "br-", whatsapp: "wa-", signal: "sg-" }[id];
   return evidence.filter((record) => record.id.startsWith(prefix));
-}
-
-export function formatBytes(value: number): string {
-  return value.toLocaleString("en-US");
 }
 
 export function formatRatio(value: number): string {

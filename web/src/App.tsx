@@ -5,7 +5,11 @@ import {
   apps,
   evidenceForApp,
   formatBytes,
+  formatCount,
+  formatExactBytes,
+  formatObservationValue,
   formatRatio,
+  humanizeByteCopy,
   type AppId,
 } from "./data";
 import { ApkExplorer } from "./scene/ApkExplorer";
@@ -52,10 +56,10 @@ export default function App() {
 
   const bars = useMemo(
     () => [
-      { id: "raw", label: "Unfiltered raw CLI", bytes: ablation.rawCliBytes, note: "24.47 MB" },
-      { id: "evidence", label: "Evidence v2", bytes: ablation.evidenceV2Bytes, note: "28.3 KB" },
-      { id: "expert", label: "Expert-filtered CLI", bytes: ablation.expertCliBytes, note: "12.8 KB" },
-      { id: "query", label: "Single readelf query", bytes: ablation.singleQuery.bytes, note: "269 B" },
+      { id: "raw", label: "Unfiltered raw CLI", bytes: ablation.rawCliBytes },
+      { id: "evidence", label: "Evidence v2", bytes: ablation.evidenceV2Bytes },
+      { id: "expert", label: "Expert-filtered CLI", bytes: ablation.expertCliBytes },
+      { id: "query", label: "Single readelf query", bytes: ablation.singleQuery.bytes },
     ],
     [],
   );
@@ -109,17 +113,54 @@ export default function App() {
             <p className="kicker">Package</p>
             <p className="mono">{app.packageName}</p>
             <p className="muted">
-              {app.versionName} · versionCode {formatBytes(app.versionCode)}
+              {app.versionName} · versionCode {formatCount(app.versionCode)}
             </p>
           </article>
           <article>
             <p className="kicker">APK</p>
-            <p className="mono">{formatBytes(app.apk.bytes)} B</p>
+            <p className="mono" title={formatExactBytes(app.apk.bytes)}>
+              {formatBytes(app.apk.bytes)}
+            </p>
             <p className="muted">{app.apk.abi}</p>
           </article>
           <article>
             <p className="kicker">SHA-256</p>
             <p className="mono hash">{app.apk.sha256}</p>
+          </article>
+        </section>
+
+        <section className="size-grid" aria-label="Layer and library sizes">
+          <article>
+            <p className="kicker">DEX</p>
+            <p className="mono" title={formatExactBytes(app.dex.bytes)}>
+              {formatBytes(app.dex.bytes)}
+            </p>
+            <p className="muted">
+              {app.dex.files} DEX {app.dex.version} files
+            </p>
+          </article>
+          <article>
+            <p className="kicker">Flagship native</p>
+            <p className="mono" title={formatExactBytes(app.flagship.bytes)}>
+              {formatBytes(app.flagship.bytes)}
+            </p>
+            <p className="muted">{app.flagship.name}</p>
+          </article>
+          <article>
+            <p className="kicker">arm64 native</p>
+            <p className="mono" title={formatExactBytes(app.apk.arm64NativeBytes)}>
+              {formatBytes(app.apk.arm64NativeBytes)}
+            </p>
+            <p className="muted">{app.apk.uncompressedNativePercent}% uncompressed share</p>
+          </article>
+          <article>
+            <p className="kicker">Evidence v2</p>
+            <p className="mono" title={formatExactBytes(app.fullApp.evidenceBytes)}>
+              {formatBytes(app.fullApp.evidenceBytes)}
+            </p>
+            <p className="muted" title={formatExactBytes(app.fullApp.rawCliBytes)}>
+              raw CLI {formatBytes(app.fullApp.rawCliBytes)}
+            </p>
           </article>
         </section>
 
@@ -135,7 +176,9 @@ export default function App() {
               <div key={bar.id} className="bar-row">
                 <div className="bar-label">
                   <span>{bar.label}</span>
-                  <span className="mono">{bar.note}</span>
+                  <span className="mono" title={formatExactBytes(bar.bytes)}>
+                    {formatBytes(bar.bytes)}
+                  </span>
                 </div>
                 <div className="bar-track">
                   <div
@@ -143,13 +186,12 @@ export default function App() {
                     style={{ width: logWidth(bar.bytes, ablation.rawCliBytes) }}
                   />
                 </div>
-                <p className="mono muted">{formatBytes(bar.bytes)} B</p>
               </div>
             ))}
           </div>
           <p className="muted">
             Full Evidence v2 is {formatRatio(ablation.evidenceVsRawRatio)} smaller than unfiltered
-            CLI. Expert-filtered CLI is {formatBytes(ablation.expertCliBytes)} B, less than half of
+            CLI. Expert-filtered CLI is {formatBytes(ablation.expertCliBytes)}, less than half of
             Evidence v2. The single query is {ablation.singleQuery.milliseconds} ms.
           </p>
         </section>
@@ -166,7 +208,7 @@ export default function App() {
                   onClick={() => setOpenTrap(openTrap === trap.id ? null : trap.id)}
                 >
                   <strong>{trap.title}</strong>
-                  {openTrap === trap.id ? <p>{trap.detail}</p> : null}
+                  {openTrap === trap.id ? <p>{humanizeByteCopy(trap.detail)}</p> : null}
                 </button>
               ))}
             </div>
@@ -182,7 +224,7 @@ export default function App() {
                   onClick={() => setOpenWin(openWin === win.id ? null : win.id)}
                 >
                   <strong>{win.title}</strong>
-                  {openWin === win.id ? <p>{win.detail}</p> : null}
+                  {openWin === win.id ? <p>{humanizeByteCopy(win.detail)}</p> : null}
                 </button>
               ))}
             </div>
@@ -214,6 +256,14 @@ export default function App() {
               <p className="mono">{record.target.name}</p>
               <p className="muted">
                 confidence {record.confidence} · {record.target.kind}
+                {record.target.bytes != null ? (
+                  <>
+                    {" · "}
+                    <span title={formatExactBytes(record.target.bytes)}>
+                      {formatBytes(record.target.bytes)}
+                    </span>
+                  </>
+                ) : null}
               </p>
               <p className="kicker">Observations</p>
               <ul className="obs">
@@ -221,14 +271,14 @@ export default function App() {
                   <li key={obs.id}>
                     <span className="mono">{obs.layer}</span>{" "}
                     <strong>{obs.claim}</strong>
-                    <pre>{JSON.stringify(obs.value, null, 2)}</pre>
+                    <pre>{formatObservationValue(obs.value, obs.unit)}</pre>
                   </li>
                 ))}
               </ul>
               <p className="kicker">Limitations</p>
               <ul className="limits">
                 {record.limitations.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{humanizeByteCopy(item)}</li>
                 ))}
               </ul>
             </div>

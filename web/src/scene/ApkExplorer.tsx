@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { AppBench, LayerId } from "../data";
+import { formatBytes, formatExactBytes, humanizeByteCopy } from "../data";
 import { createApkScene, type SceneHandle } from "./apkScene";
 
 const LABELS: Record<LayerId, string> = {
@@ -8,6 +9,19 @@ const LABELS: Record<LayerId, string> = {
   jni: "JNI bridge",
   native: "Native .so modules",
 };
+
+function layerSize(app: AppBench, layer: LayerId): { bytes: number; label: string } {
+  if (layer === "packaging") {
+    return { bytes: app.apk.bytes, label: "APK" };
+  }
+  if (layer === "dex") {
+    return { bytes: app.dex.bytes, label: "DEX" };
+  }
+  if (layer === "jni") {
+    return { bytes: app.flagship.bytes, label: app.flagship.name };
+  }
+  return { bytes: app.apk.arm64NativeBytes, label: "arm64 native" };
+}
 
 export function ApkExplorer({
   app,
@@ -20,6 +34,8 @@ export function ApkExplorer({
   const sceneRef = useRef<SceneHandle | null>(null);
   const [layer, setLayer] = useState<LayerId | null>(null);
   const [webgl, setWebgl] = useState(true);
+  const selected = layer ?? "packaging";
+  const size = layerSize(app, selected);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -76,7 +92,10 @@ export function ApkExplorer({
       )}
       <div className="layer-readout">
         <p className="kicker">{layer ? LABELS[layer] : "Select a layer"}</p>
-        <p>{layer ? app.layers[layer] : app.layers.packaging}</p>
+        <p>{humanizeByteCopy(app.layers[selected])}</p>
+        <p className="mono muted" title={formatExactBytes(size.bytes)}>
+          {size.label} {formatBytes(size.bytes)}
+        </p>
       </div>
     </div>
   );

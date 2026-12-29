@@ -161,14 +161,23 @@ h2 {
   border-color: var(--fg);
 }
 
-.meta-grid {
+.meta-grid,
+.size-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.8fr 1.6fr;
   gap: 0.8rem;
   margin-bottom: 1rem;
 }
 
+.meta-grid {
+  grid-template-columns: 1.1fr 0.8fr 1.6fr;
+}
+
+.size-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .meta-grid article,
+.size-grid article,
 .scene-shell,
 .section,
 .card {
@@ -176,11 +185,13 @@ h2 {
   border: 1px solid var(--line);
 }
 
-.meta-grid article {
+.meta-grid article,
+.size-grid article {
   padding: 0.85rem 0.95rem;
 }
 
 .meta-grid p,
+.size-grid p,
 .scene-toolbar p,
 .layer-readout p,
 .section p {
@@ -366,6 +377,7 @@ h2 {
 @media (max-width: 860px) {
   .header-inner,
   .meta-grid,
+  .size-grid,
   .split,
   .inspector,
   .scene-toolbar,
