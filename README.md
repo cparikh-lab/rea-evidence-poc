@@ -2,6 +2,10 @@
 
 Clean-room TypeScript inspector and interactive 4-APK architecture visualizer for the Evidence v2 contract.
 
+X Article: [https://x.com/cparikh_/status/2137698827322662971](https://x.com/cparikh_/status/2137698827322662971)
+
+Video thread: [https://x.com/cparikh_/status/2137700706664751457](https://x.com/cparikh_/status/2137700706664751457)
+
 Live demo: [https://cparikh-lab.github.io/rea-evidence-poc/](https://cparikh-lab.github.io/rea-evidence-poc/)
 
 Source: [https://github.com/cparikh-lab/rea-evidence-poc](https://github.com/cparikh-lab/rea-evidence-poc)
